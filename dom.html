@@ -1,0 +1,379 @@
+<! Real-World Example (All Concepts Together)Here’s a simple working example that shows DOM in action:>
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2 id="title">Hello Sai 👋</h2>
+    <input1 type="text" id="nameInput" placeholder="Enter your name" />
+    <button id="updateBtn">Update Greeting</button>
+    <p id="output"></p>
+
+    <script>
+      const title = document.getElementById("title");
+      const input = document.getElementById("nameInput");
+      const output = document.getElementById("output");
+      const button = document.getElementById("updateBtn");
+
+      button.addEventListener("click", () => {
+        const name = input1.value;
+        if (name.trim() !== "") {
+          output.textContent = `Welcome, ${name}! 🎯`;
+          output.style.color = "green";
+        } else {
+          output.textContent = "Please enter your name first!";
+          output.style.color = "red";
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<! Dom real world example....>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>DOM Concepts Demo — Sai</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    /* Simple styles to make UI clear while you test */
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; line-height: 1.4; padding: 20px; }
+    header, section { border: 1px solid #ddd; padding: 12px; margin-bottom: 12px; border-radius: 8px; }
+    .box { padding: 8px; border-radius: 6px; background:#f8f9fb; margin-top:8px; }
+    .btn { padding:8px 12px; border:none; border-radius:6px; cursor:pointer; }
+    .btn-blue { background:#1e90ff; color:white; }
+    .btn-red { background:#ff6b6b; color:white; }
+    ul { padding-left: 20px; }
+    .log { font-family: monospace; background:#111; color:#0f0; padding:8px; border-radius:6px; min-height:40px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="heading">DOM Concepts Demo</h1>
+    <p class="subtitle">Open the console (F12 → Console) while interacting to see event logs & details.</p>
+  </header>
+
+  <!-- SECTION: Basic access, modify, attributes -->
+  <section id="selection-and-modify">
+    <h2>Selection & Modification</h2>
+
+    <p id="para">This paragraph will be changed by JavaScript.</p>
+
+    <input1 id="nameInput" placeholder="Type a name and click Update" />
+    <button id="updateBtn" class="btn btn-blue">Update Greeting</button>
+    <button id="setAttrBtn" class="btn">Set attribute</button>
+
+    <div class="box" id="selectionLog">Selection log will appear here.</div>
+  </section>
+
+  <!-- SECTION: Create & remove elements -->
+  <section id="create-remove">
+    <h2>Create & Remove Elements</h2>
+
+    <button id="createBtn" class="btn">Create Item</button>
+    <button id="removeBtn" class="btn btn-red">Remove Last Item</button>
+
+    <ul id="dynamicList">
+      <li>Static item A</li>
+      <li>Static item B</li>
+    </ul>
+  </section>
+
+  <!-- SECTION: Traversal -->
+  <section id="traversal">
+    <h2>DOM Traversal</h2>
+    <div id="parentBox">
+      <div class="child">Child 1</div>
+      <div class="child">Child 2</div>
+      <div class="child">Child 3</div>
+    </div>
+
+    <button id="showTraversal" class="btn">Show Traversal in Console</button>
+  </section>
+
+  <!-- SECTION: Events: bubbling/capturing and stopPropagation -->
+  <section id="events">
+    <h2>Events — Bubbling, Capturing & stopPropagation</h2>
+
+    <div id="outer" style="padding:12px;border:1px solid #bbb;">
+      Outer DIV (click zone)
+      <div id="inner" style="padding:12px;margin-top:8px;border:1px dashed #999;">
+        <button id="insideBtn" class="btn btn-blue">Click me (inner)</button>
+      </div>
+    </div>
+
+    <div style="margin-top:8px;">
+      <label><input1 type="checkbox" id="useCapturing"> Use capturing on outer</label>
+      <label style="margin-left:12px;"><input1 type="checkbox" id="stopPropagationCheckbox"> Stop propagation on inner click</label>
+    </div>
+
+    <div class="box" id="eventsLog">Event logs will appear here (and in console).</div>
+  </section>
+
+  <!-- SECTION: Event Delegation -->
+  <section id="delegation">
+    <h2>Event Delegation</h2>
+    <p>Add items to the list and click any item — one parent listener handles clicks for all (even future ones).</p>
+    <button id="addUser" class="btn">Add User (delegation demo)</button>
+
+    <ul id="users">
+      <li data-id="1">User 1</li>
+      <li data-id="2">User 2</li>
+    </ul>
+
+    <div class="box" id="delegationLog">Delegation log...</div>
+  </section>
+
+  <!-- SECTION: Async/Await fetch demo -->
+  <section id="asyncDemo">
+    <h2>Async/Await — Fetch Example</h2>
+    <p>Click to load a user from JSONPlaceholder (demo network request).</p>
+    <button id="fetchUserBtn" class="btn btn-blue">Fetch User #1 (async/await)</button>
+    <button id="fetchBothBtn" class="btn">Fetch Users #1 & #2 in Parallel</button>
+
+    <div id="apiResult" class="box">API result will appear here.</div>
+  </section>
+
+  <footer>
+    <small>Demo created for learning DOM & events — Sai</small>
+  </footer>
+
+<script>
+/* ---------------------------
+   UTILITY: simple logger to screen + console
+   --------------------------- */
+function screenLog(elSelector, text) {
+  const el = document.querySelector(elSelector);
+  if (!el) return;
+  el.textContent = text;
+  console.log(text);
+}
+
+/* =====================================================
+   1) Selection: getElementById, querySelector, getElementsByClassName, getElementsByTagName
+   ===================================================== */
+const heading = document.getElementById('heading');        // element node
+const para = document.querySelector('#para');              // modern CSS selector
+const subtitle = document.getElementsByClassName('subtitle')[0]; // HTMLCollection
+const allDivs = document.getElementsByTagName('div');     // live HTMLCollection
+
+screenLog('#selectionLog', `Selected heading.textContent -> "${heading.textContent}"`);
+
+/* =====================================================
+   2) Modify content, innerHTML, attributes, styles
+   ===================================================== */
+const input1 = document.getElementById('nameInput');
+const updateBtn = document.getElementById('updateBtn');
+
+updateBtn.addEventListener('click', () => {
+  // textContent (safe) vs innerHTML (allows HTML)
+  const name = input1.value.trim();
+  if (name) {
+    // modify textContent
+    para.textContent = `Hello, ${name}! 🎯`;
+    // modify style
+    para.style.color = 'green';
+    // set attribute
+    heading.setAttribute('data-last-update', new Date().toISOString());
+    screenLog('#selectionLog', `Updated greeting -> "${para.textContent}" and set data-last-update`);
+  } else {
+    para.textContent = 'Please enter a name.';
+    para.style.color = 'crimson';
+  }
+});
+
+// button that toggles an attribute (demonstrates getAttribute / setAttribute)
+const setAttrBtn = document.getElementById('setAttrBtn');
+setAttrBtn.addEventListener('click', () => {
+  const current = heading.getAttribute('data-demo') || 'not-set';
+  heading.setAttribute('data-demo', current === 'on' ? 'off' : 'on');
+  screenLog('#selectionLog', `heading data-demo -> ${heading.getAttribute('data-demo')}`);
+});
+
+/* =====================================================
+   3) Create & Remove Elements dynamically
+   ===================================================== */
+const createBtn = document.getElementById('createBtn');
+const removeBtn = document.getElementById('removeBtn');
+const dynamicList = document.getElementById('dynamicList');
+let createdCount = 0;
+
+createBtn.addEventListener('click', () => {
+  const li = document.createElement('li');        // create element node
+  createdCount++;
+  li.textContent = `Dynamic item ${createdCount}`; // create text node automatically via textContent
+  li.setAttribute('data-created', 'true');       // add attribute
+  dynamicList.appendChild(li);                    // attach to DOM
+  screenLog('#selectionLog', `Created "${li.textContent}"`);
+});
+
+removeBtn.addEventListener('click', () => {
+  // remove last element child safely
+  const items = dynamicList.querySelectorAll('li');
+  if (items.length > 0) {
+    const last = items[items.length - 1];
+    last.remove(); // supported in modern browsers
+    screenLog('#selectionLog', `Removed last item`);
+  } else {
+    screenLog('#selectionLog', `No items to remove`);
+  }
+});
+
+/* =====================================================
+   4) Traversal: parentElement, children, firstElementChild, nextElementSibling
+   ===================================================== */
+document.getElementById('showTraversal').addEventListener('click', () => {
+  const parent = document.getElementById('parentBox');
+  console.log('parentBox.children ->', parent.children); // HTMLCollection
+  console.log('firstElementChild ->', parent.firstElementChild); // first child element
+  console.log('lastElementChild ->', parent.lastElementChild);
+  console.log('parentBox.childElementCount ->', parent.childElementCount);
+
+  const second = parent.children[1];
+  console.log('second.nextElementSibling ->', second.nextElementSibling?.textContent);
+  screenLog('#selectionLog', 'See console for traversal details');
+});
+
+/* =====================================================
+   5) Events: bubbling vs capturing + stopPropagation
+   ===================================================== */
+const outer = document.getElementById('outer');
+const inner = document.getElementById('inner');
+const insideBtn = document.getElementById('insideBtn');
+const eventsLog = document.getElementById('eventsLog');
+const useCapturingCheckbox = document.getElementById('useCapturing');
+const stopPropagationCheckbox = document.getElementById('stopPropagationCheckbox');
+
+function logEvent(msg) {
+  eventsLog.textContent = msg;
+  console.log(msg);
+}
+
+// Remove any previous listeners to avoid duplicates when toggling capturing
+let outerCapturingListener = null;
+let outerBubblingListener = null;
+
+// Always attach a bubbling listener (default)
+outerBubblingListener = function (e) {
+  logEvent('Outer DIV (bubbling) received event. e.target: ' + e.target.tagName);
+};
+outer.addEventListener('click', outerBubblingListener);
+
+// inner button listener
+insideBtn.addEventListener('click', (e) => {
+  if (stopPropagationCheckbox.checked) {
+    // this prevents the event from reaching outer's bubbling listener
+    e.stopPropagation();
+    logEvent('Inside button clicked — stopPropagation() called. (outer will NOT see it)');
+  } else {
+    logEvent('Inside button clicked — bubbling will continue.');
+  }
+});
+
+// To demonstrate capturing, re-attach outer listener when checkbox toggled.
+// (We keep both handlers distinct for clarity)
+useCapturingCheckbox.addEventListener('change', (ev) => {
+  if (useCapturingCheckbox.checked) {
+    // add capturing listener (third arg true)
+    outerCapturingListener = function (e) {
+      logEvent('Outer DIV (capturing) — caught event on the way down. e.target: ' + e.target.tagName);
+    };
+    outer.addEventListener('click', outerCapturingListener, true);
+    logEvent('Capturing enabled on outer.');
+  } else {
+    // remove capturing listener if present
+    if (outerCapturingListener) {
+      outer.removeEventListener('click', outerCapturingListener, true);
+      outerCapturingListener = null;
+      logEvent('Capturing disabled on outer.');
+    }
+  }
+});
+
+/* =====================================================
+   6) Event Delegation: one listener on parent handles children clicks
+   ===================================================== */
+const users = document.getElementById('users');
+const addUser = document.getElementById('addUser');
+const delegationLog = document.getElementById('delegationLog');
+let userCount = 2;
+
+users.addEventListener('click', (event) => {
+  // Event delegation pattern: check event.target to see which child was clicked
+  const t = event.target;
+  if (t.tagName === 'LI') {
+    // read data-id attribute
+    const id = t.getAttribute('data-id') || 'unknown';
+    delegationLog.textContent = `Clicked ${t.textContent} (data-id=${id})`;
+    console.log('Delegation: clicked', t.textContent, 'id =', id);
+  }
+});
+
+// Add new li dynamically — notice that the parent listener still handles clicks (delegation)
+addUser.addEventListener('click', () => {
+  userCount++;
+  const li = document.createElement('li');
+  li.setAttribute('data-id', String(userCount));
+  li.textContent = `User ${userCount}`;
+  users.appendChild(li); // no need to attach a listener to this li
+  delegationLog.textContent = `Added ${li.textContent}`;
+});
+
+/* =====================================================
+   7) Async/Await example: fetch + Promise.all
+   ===================================================== */
+const fetchUserBtn = document.getElementById('fetchUserBtn');
+const fetchBothBtn = document.getElementById('fetchBothBtn');
+const apiResult = document.getElementById('apiResult');
+
+// Async function to fetch single user (await)
+async function fetchSingleUser() {
+  apiResult.textContent = '⏳ Fetching user #1...';
+  try {
+    const res = await fetch('https://jsonplaceholder.typicode.com/users/1'); // returns Promise
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const user = await res.json(); // parse body
+    apiResult.innerHTML = `<strong>${user.name}</strong> — ${user.email}`;
+    console.log('Fetched user:', user);
+  } catch (err) {
+    apiResult.textContent = '❌ Failed to fetch: ' + err.message;
+    console.error(err);
+  }
+}
+
+// Parallel fetch using Promise.all + await
+async function fetchTwoInParallel() {
+  apiResult.textContent = '⏳ Fetching users #1 & #2 in parallel...';
+  try {
+    // start both requests simultaneously and await both to finish
+    const [r1, r2] = await Promise.all([
+      fetch('https://jsonplaceholder.typicode.com/users/1'),
+      fetch('https://jsonplaceholder.typicode.com/users/2')
+    ]);
+    // check status and parse both bodies in parallel
+    if (!r1.ok || !r2.ok) throw new Error('One of the requests failed');
+    const [u1, u2] = await Promise.all([r1.json(), r2.json()]);
+    apiResult.innerHTML = `<div><strong>1:</strong> ${u1.name} — ${u1.email}</div>
+                           <div><strong>2:</strong> ${u2.name} — ${u2.email}</div>`;
+    console.log('Parallel results:', u1, u2);
+  } catch (err) {
+    apiResult.textContent = '❌ Parallel fetch failed: ' + err.message;
+    console.error(err);
+  }
+}
+
+fetchUserBtn.addEventListener('click', fetchSingleUser);
+fetchBothBtn.addEventListener('click', fetchTwoInParallel);
+
+/* =====================================================
+   Quick demo: show nodeType examples and relationships in console
+   ===================================================== */
+console.log('DOCUMENT title via document.title ->', document.title);
+console.log('Heading nodeType (1=Element) ->', heading.nodeType);
+console.log('Heading firstChild (text node) ->', heading.firstChild && heading.firstChild.nodeType);
+
+/* End of script */
+</script>
+
+</body>
+</html>
